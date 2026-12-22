@@ -4,9 +4,9 @@
 <section style="padding:2.4rem 0 3.5rem">
   <div class="container">
     <!-- Compact PRO Brand Header -->
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;margin-bottom:2rem">
-      <div style="display:flex;align-items:center;gap:1.1rem">
-        <div class="brand-mark" style="width:66px;height:66px">
+    <div class="catalog-top-bar">
+      <div class="catalog-brand-intro">
+        <div class="brand-mark brand-mark-lg">
           <img src="/static/uploads/uzbek_botlar_logo.jpg" alt="Uzbek Botlar Logo" />
         </div>
         <div>
@@ -14,23 +14,23 @@
             <span class="pulse-dot"></span>
             {{ settings.brand_name|default('Uzbek Botlar') }}
           </span>
-          <h1 style="margin:0.45rem 0 0.15rem;font-size:clamp(1.65rem,3.2vw,2.35rem);letter-spacing:-0.025em">
+          <h1 class="catalog-heading">
             {% if lang == 'ru' %}Мои Telegram-боты{% elif lang == 'en' %}My Telegram Bots{% else %}Mening Telegram Botlarim{% endif %}
           </h1>
-          <p style="margin:0;color:var(--text-secondary);font-size:0.92rem">
+          <p class="catalog-subtext">
             {% if lang == 'ru' %}Откройте нужного бота прямо в Telegram.{% elif lang == 'en' %}Open any bot directly in Telegram.{% else %}Kerakli botni tanlang va Telegramda oching.{% endif %}
           </p>
         </div>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+      <div class="catalog-search-wrap">
         <div class="search-box">
           <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="botSearchInput" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" />
           <kbd class="search-kbd">/</kbd>
         </div>
         {% if is_admin %}
-        <a class="btn btn-sm btn-contact" href="/admin">➕ Bot qo'shish</a>
+        <a class="btn btn-sm btn-contact" href="/admin">+ Bot qo'shish</a>
         {% endif %}
       </div>
     </div>
@@ -98,8 +98,8 @@
     </div>
 
     <!-- Direct Contact Card -->
-    <div class="panel-card" style="margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;background:linear-gradient(135deg, rgba(0,210,255,0.1), rgba(16,185,129,0.09));border-color:rgba(0,210,255,0.28)">
-      <div style="display:flex;align-items:center;gap:1rem">
+    <div class="panel-card contact-banner">
+      <div class="contact-banner-info">
         <div class="brand-mark" style="width:52px;height:52px">
           <img src="/static/uploads/uzbek_botlar_logo.jpg" alt="" />
         </div>
@@ -107,7 +107,7 @@
           <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:0.2rem">
             {% if lang == 'ru' %}СВЯЗЬ С АДМИНИСТРАТОРОМ{% elif lang == 'en' %}DIRECT CONTACT{% else %}BOG‘LANISH{% endif %}
           </div>
-          <h2 style="margin:0;font-size:1.25rem">
+          <h2 style="margin:0;font-size:1.2rem">
             {% if lang == 'ru' %}Вопросы и предложения:{% elif lang == 'en' %}Questions & inquiries:{% else %}Savol va murojaatlar uchun:{% endif %}
           </h2>
           <div class="mono" style="color:var(--text-secondary);font-size:0.86rem;margin-top:0.15rem">
@@ -116,7 +116,7 @@
         </div>
       </div>
 
-      <a class="btn btn-contact" href="{{ settings.owner_telegram_url|default('https://t.me/otabek_boy') }}" target="_blank" rel="noopener">
+      <a class="btn btn-contact contact-banner-btn" href="{{ settings.owner_telegram_url|default('https://t.me/otabek_boy') }}" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
         {{ settings.owner_telegram|default('@otabek_boy') }} — {{ t.nav_cta }} ↗
       </a>

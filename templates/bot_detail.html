@@ -22,37 +22,38 @@
         </div>
       </div>
 
-      <div style="padding:0 1.75rem 1.75rem">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem;margin-top:-46px;position:relative;z-index:2">
-          <div style="display:flex;gap:1.1rem;align-items:flex-end">
-            <div class="bot-avatar" style="width:94px;height:94px;border-radius:24px">
+      <div class="detail-card-inner">
+        <div class="detail-card-head">
+          <div class="detail-identity">
+            <div class="bot-avatar detail-avatar">
               {% if bot.image_url %}
               <img src="{{ bot.image_url }}" alt="{{ bot.name }}" />
               {% else %}
               {{ bot.icon_emoji }}
               {% endif %}
             </div>
-            <div style="padding-bottom:0.2rem">
+            <div style="padding-bottom:0.2rem;min-width:0">
               <div class="bot-title-row">
-                <h1 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-0.02em">{{ bot.name }}</h1>
+                <h1 style="margin:0;font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-0.02em">{{ bot.name }}</h1>
                 <span class="verified-tick" title="Verified Bot">✓</span>
               </div>
               <a class="bot-handle" href="{{ bot.telegram_url }}" target="_blank" rel="noopener">{{ bot.telegram_username }}</a>
             </div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+          <div class="detail-actions">
             <a class="btn btn-tg" href="{{ bot.telegram_url }}" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
               {{ t.btn_open_tg }} ↗
             </a>
             <a class="btn btn-contact" href="{{ settings.owner_telegram_url|default('https://t.me/otabek_boy') }}" target="_blank" rel="noopener">
-              ✈️ {{ settings.owner_telegram|default('@otabek_boy') }}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              {{ settings.owner_telegram|default('@otabek_boy') }}
             </a>
           </div>
         </div>
 
-        <p style="color:var(--text-secondary);margin:1.25rem 0 0;font-size:1rem;line-height:1.65">
+        <p style="color:var(--text-secondary);margin:1.2rem 0 0;font-size:0.98rem;line-height:1.65">
           {{ bot.tagline }}
         </p>
       </div>
