@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/*.db
+data/*.db-shm
+data/*.db-wal
+!static/uploads/uzbek_botlar_logo.jpg
+!static/uploads/smm_boy_bot.jpg
+!static/uploads/avto_xabar_pro.jpg

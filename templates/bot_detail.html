@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}{{ bot.name }} ({{ bot.telegram_username }}) — {{ settings.brand_name|default('Uzbek Botlar') }}{% endblock %}
+
+{% block content %}
+<section style="padding:2.5rem 0 3.5rem">
+  <div class="container" style="max-width:920px">
+    <a href="/?lang={{ lang }}" class="btn btn-sm btn-pro-outline" style="margin-bottom:1.5rem">
+      ← {{ t.detail_back }}
+    </a>
+
+    <!-- Clean PRO Bot Header Card -->
+    <div class="panel-card" style="padding:0;overflow:hidden;border-color:rgba(0,210,255,0.28);margin-bottom:1.5rem">
+      <div class="bot-card-cover" style="height:130px">
+        {% if bot.image_url %}
+        <img src="{{ bot.image_url }}" alt="" aria-hidden="true" />
+        {% endif %}
+        <div class="bot-card-cover-badge">
+          <span class="badge badge-live">
+            <span class="pulse-dot" style="width:6px;height:6px"></span>
+            {{ bot.badge_text }}
+          </span>
+        </div>
+      </div>
+
+      <div style="padding:0 1.75rem 1.75rem">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem;margin-top:-46px;position:relative;z-index:2">
+          <div style="display:flex;gap:1.1rem;align-items:flex-end">
+            <div class="bot-avatar" style="width:94px;height:94px;border-radius:24px">
+              {% if bot.image_url %}
+              <img src="{{ bot.image_url }}" alt="{{ bot.name }}" />
+              {% else %}
+              {{ bot.icon_emoji }}
+              {% endif %}
+            </div>
+            <div style="padding-bottom:0.2rem">
+              <div class="bot-title-row">
+                <h1 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-0.02em">{{ bot.name }}</h1>
+                <span class="verified-tick" title="Verified Bot">✓</span>
+              </div>
+              <a class="bot-handle" href="{{ bot.telegram_url }}" target="_blank" rel="noopener">{{ bot.telegram_username }}</a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+            <a class="btn btn-tg" href="{{ bot.telegram_url }}" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              {{ t.btn_open_tg }} ↗
+            </a>
+            <a class="btn btn-contact" href="{{ settings.owner_telegram_url|default('https://t.me/otabek_boy') }}" target="_blank" rel="noopener">
+              ✈️ {{ settings.owner_telegram|default('@otabek_boy') }}
+            </a>
+          </div>
+        </div>
+
+        <p style="color:var(--text-secondary);margin:1.25rem 0 0;font-size:1rem;line-height:1.65">
+          {{ bot.tagline }}
+        </p>
+      </div>
+    </div>
+
+    {% if bot.features_localized %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.9rem;margin-bottom:1.5rem">
+      {% for feat in bot.features_localized %}
+      <div class="feature-item">
+        <div class="feature-item-icon">{{ feat.icon }}</div>
+        <div>
+          <strong style="font-size:0.95rem">{{ feat.title }}</strong>
+          <p style="margin:0.25rem 0 0;color:var(--text-secondary);font-size:0.86rem">{{ feat.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if other_bots %}
+    <div class="panel-card" style="padding:1.25rem">
+      <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:0.8rem">
+        {% if lang == 'ru' %}Другие боты{% elif lang == 'en' %}Other Bots{% else %}Boshqa botlarim{% endif %}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0.75rem">
+        {% for ob in other_bots %}
+        <a href="/bots/{{ ob.slug }}?lang={{ lang }}" class="btn btn-pro-outline" style="justify-content:flex-start;padding:0.75rem 1rem">
+          <div class="bot-icon" style="width:36px;height:36px;border-radius:10px;font-size:1.1rem">
+            {% if ob.image_url %}
+            <img src="{{ ob.image_url }}" alt="{{ ob.name }}" />
+            {% else %}
+            {{ ob.icon_emoji }}
+            {% endif %}
+          </div>
+          <div style="text-align:left">
+            <strong style="font-size:0.9rem;display:block">{{ ob.name }}</strong>
+            <span class="mono" style="font-size:0.74rem;color:var(--accent-blue)">{{ ob.telegram_username }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

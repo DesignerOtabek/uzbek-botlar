@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — {{ settings.brand_name|default('Uzbek Botlar') }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="brand" style="margin-bottom:1.2rem;padding:0.3rem 0.5rem">
+      <span class="brand-mark">
+        <img src="/static/uploads/uzbek_botlar_logo.jpg" alt="Uzbek Botlar" />
+      </span>
+      <span>Admin Panel<span class="brand-sub">{{ settings.owner_telegram|default('@otabek_boy') }}</span></span>
+    </div>
+
+    <button type="button" class="admin-nav-btn active" data-admin-tab="bots">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+      Botlar Boshqaruvi
+    </button>
+    <button type="button" class="admin-nav-btn" data-admin-tab="orders">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      Buyurtmalar ({{ orders|length }})
+    </button>
+    <button type="button" class="admin-nav-btn" data-admin-tab="settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      Sayt Sozlamalari
+    </button>
+
+    <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--border-subtle);display:grid;gap:0.55rem">
+      <a class="btn btn-sm btn-pro-outline" href="/" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Saytni ko'rish ↗
+      </a>
+      <form method="post" action="/admin/logout">
+        <button type="submit" class="btn btn-sm btn-danger" style="width:100%">Chiqish</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <div class="stats-strip">
+      <div class="metric-chip">
+        <strong id="statTotalBots">{{ bots|length }}</strong>
+        <span>Jami botlar</span>
+      </div>
+      <div class="metric-chip">
+        <strong>{{ bots|selectattr('is_published')|list|length }}</strong>
+        <span>Saytda faol</span>
+      </div>
+      <div class="metric-chip">
+        <strong>{{ orders|length }}</strong>
+        <span>Jami buyurtmalar</span>
+      </div>
+      <div class="metric-chip">
+        <strong>{{ orders|selectattr('status', 'equalto', 'new')|list|length }}</strong>
+        <span>Yangi so'rovlar</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: BOTS -->
+    <section data-tab-panel="bots">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem">
+        <div>
+          <h1 style="margin:0;font-size:1.55rem">Botlar Katalogi</h1>
+          <p style="margin:0.2rem 0 0;color:var(--text-secondary);font-size:0.9rem">
+            Yangi bot qo'shing, PRO ma'lumotlarni tahrirlang yoki saytda ko'rinishini boshqaring.
+          </p>
+        </div>
+        <button id="openAddBotBtn" type="button" class="btn btn-tg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Yangi Bot Qo'shish
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bot</th>
+              <th>Yo'nalish</th>
+              <th>Ko'rinish</th>
+              <th>TOP / Featured</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="adminBotsTbody">
+            {% for b in bots %}
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:0.65rem">
+                  <div class="bot-icon" style="width:38px;height:38px;border-radius:10px;font-size:1.2rem">
+                    {% if b.image_url %}
+                    <img src="{{ b.image_url }}" alt="{{ b.name }}" />
+                    {% else %}
+                    {{ b.icon_emoji }}
+                    {% endif %}
+                  </div>
+                  <div>
+                    <strong>{{ b.name }}</strong>
+                    <div class="mono" style="font-size:0.78rem;color:var(--accent-blue)">{{ b.telegram_username }}</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tech-tag">{{ b.category }}</span></td>
+              <td>
+                <button type="button" class="btn btn-sm {% if b.is_published %}btn-emerald{% else %}btn-secondary{% endif %}" data-toggle-bot="{{ b.id }}" data-field="is_published">
+                  {% if b.is_published %}Saytda{% else %}Yashirin{% endif %}
+                </button>
+              </td>
+              <td>
+                <button type="button" class="btn btn-sm {% if b.is_featured %}btn-primary{% else %}btn-secondary{% endif %}" data-toggle-bot="{{ b.id }}" data-field="is_featured">
+                  {% if b.is_featured %}⭐ TOP{% else %}Oddiy{% endif %}
+                </button>
+              </td>
+              <td>
+                <div style="display:flex;gap:0.45rem">
+                  <a class="btn btn-sm btn-secondary" href="/bots/{{ b.slug }}" target="_blank">Ko'rish</a>
+                  <button type="button" class="btn btn-sm btn-secondary" data-edit-bot="{{ b.id }}">Tahrirlash</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-delete-bot="{{ b.id }}">O'chirish</button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORDERS -->
+    <section data-tab-panel="orders" style="display:none">
+      <h1 style="margin:0 0 1.2rem;font-size:1.55rem">Buyurtmalar CRM</h1>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kod & Mijoz</th>
+              <th>Yo'nalish & Byudjet</th>
+              <th>Tavsif</th>
+              <th>Holat & Izoh</th>
+              <th>Amal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in orders %}
+            <tr>
+              <td>
+                <div class="mono" style="font-weight:700;color:var(--accent-blue)">{{ o.tracking_code }}</div>
+                <strong>{{ o.client_name }}</strong>
+                <div class="mono" style="font-size:0.78rem">{{ o.client_telegram }}</div>
+                {% if o.client_phone %}<div style="font-size:0.78rem;color:var(--text-muted)">{{ o.client_phone }}</div>{% endif %}
+              </td>
+              <td>
+                <strong>{{ o.bot_type }}</strong>
+                <div class="mono" style="font-size:0.8rem;color:var(--accent-emerald)">{{ o.budget_estimate or 'Kelishilgan' }}</div>
+                <div style="font-size:0.76rem;color:var(--text-muted)">{{ o.timeline }} • {{ o.created_at }}</div>
+              </td>
+              <td style="max-width:260px;font-size:0.83rem;color:var(--text-secondary)">
+                {{ o.description or '-' }}
+              </td>
+              <td>
+                <div style="display:grid;gap:0.4rem">
+                  <select class="order-status-select" style="padding:0.4rem;border-radius:8px;background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-subtle)">
+                    <option value="new" {% if o.status == 'new' %}selected{% endif %}>Yangi</option>
+                    <option value="in_progress" {% if o.status == 'in_progress' %}selected{% endif %}>Jarayonda</option>
+                    <option value="completed" {% if o.status == 'completed' %}selected{% endif %}>Yakunlandi</option>
+                    <option value="cancelled" {% if o.status == 'cancelled' %}selected{% endif %}>Bekor qilindi</option>
+                  </select>
+                  <input class="order-notes-input" type="text" placeholder="Admin izohi..." value="{{ o.admin_notes }}" style="padding:0.4rem;border-radius:8px;background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-subtle)" />
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;gap:0.4rem">
+                  <button type="button" class="btn btn-sm btn-emerald" data-save-order="{{ o.id }}">Saqlash</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-delete-order="{{ o.id }}">✕</button>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:2rem">Hozircha buyurtmalar yo'q.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS -->
+    <section data-tab-panel="settings" style="display:none">
+      <div class="builder-layout">
+        <div class="panel-card">
+          <h2 style="margin:0 0 1rem">Umumiy Sayt Sozlamalari</h2>
+          <form id="settingsForm" class="form-grid">
+            <div class="field">
+              <label for="setBrandName">Brend nomi</label>
+              <input id="setBrandName" type="text" value="{{ settings.brand_name|default('Uzbek Botlar') }}" required />
+            </div>
+            <div class="field">
+              <label for="setOwnerTg">Aloqa Telegram @username</label>
+              <input id="setOwnerTg" type="text" value="{{ settings.owner_telegram|default('@otabek_boy') }}" required />
+            </div>
+            <div class="field">
+              <label for="setSupportChannel">Asosiy Kanal / Havola</label>
+              <input id="setSupportChannel" type="text" value="{{ settings.support_channel|default('https://t.me/otabek_boy') }}" />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="setUptime">Uptime ko'rsatkichi</label>
+                <input id="setUptime" type="text" value="{{ settings.hero_uptime|default('99.9%') }}" />
+              </div>
+              <div class="field">
+                <label for="setLatency">Javob tezligi</label>
+                <input id="setLatency" type="text" value="{{ settings.hero_response|default('< 120ms') }}" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Sozlamalarni Saqlash</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2 style="margin:0 0 1rem">Admin Parolni O'zgartirish</h2>
+          <form id="passwordForm" class="form-grid">
+            <div class="field">
+              <label for="curPassword">Joriy parol</label>
+              <input id="curPassword" type="password" required />
+            </div>
+            <div class="field">
+              <label for="newPassword">Yangi parol (kamida 6 ta belgi)</label>
+              <input id="newPassword" type="password" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-emerald">Parolni Yangilash</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- BOT ADD/EDIT MODAL -->
+<div id="botEditorModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="width:min(900px,100%)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem">
+      <h2 id="botModalTitle" style="margin:0;font-size:1.3rem">➕ Yangi PRO Bot qo'shish</h2>
+      <button id="closeBotModal" type="button" class="icon-btn">✕</button>
+    </div>
+
+    <form id="botEditorForm" class="form-grid">
+      <input id="editBotId" type="hidden" />
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="botName">Bot nomi *</label>
+          <input id="botName" type="text" required placeholder="Musiqa Boy Bot" />
+        </div>
+        <div class="field">
+          <label for="botSlug">URL Slug (bo'sh qoldirsa avtomatik)</label>
+          <input id="botSlug" type="text" placeholder="musiqa-boy-bot" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="botTgUsername">Telegram @username *</label>
+          <input id="botTgUsername" type="text" required placeholder="@musiqa_boy_bot" />
+        </div>
+        <div class="field">
+          <label for="botTgUrl">Telegram Havola (bo'sh bo'lsa t.me/username)</label>
+          <input id="botTgUrl" type="text" placeholder="https://t.me/musiqa_boy_bot" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="botCategory">Kategoriya</label>
+          <select id="botCategory">
+            <option value="marketplace">Marketplace</option>
+            <option value="automation">Avtomatizatsiya</option>
+            <option value="ai">AI & Aqlli</option>
+            <option value="media">Media</option>
+            <option value="fintech">Fintech</option>
+            <option value="custom">Maxsus</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="botStatus">Holat</label>
+          <select id="botStatus">
+            <option value="active">Faol (Live)</option>
+            <option value="beta">Beta</option>
+            <option value="maintenance">Yangilanmoqda</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="botImageFile">Bot Rasmi / Logotipi yuklash</label>
+          <input id="botImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+        </div>
+        <div class="field">
+          <label for="botImageUrl">Rasm manzili (avtomatik to'ladi yoki URL)</label>
+          <div style="display:flex;gap:0.5rem;align-items:center">
+            <img id="botImagePreview" src="" alt="" style="width:38px;height:38px;border-radius:10px;object-fit:cover;display:none;border:1px solid var(--border-strong)" />
+            <input id="botImageUrl" type="text" placeholder="/static/uploads/..." />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.75rem">
+        <div class="field">
+          <label for="botEmoji">Emoji</label>
+          <input id="botEmoji" type="text" value="🤖" />
+        </div>
+        <div class="field">
+          <label for="botColor">Rang (HEX)</label>
+          <input id="botColor" type="text" value="#0EA5E9" />
+        </div>
+        <div class="field">
+          <label for="botBadge">Badge</label>
+          <input id="botBadge" type="text" value="PRO" />
+        </div>
+        <div class="field">
+          <label for="botSortOrder">Tartib</label>
+          <input id="botSortOrder" type="number" value="10" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:0.45rem;font-weight:700;font-size:0.88rem">
+          <input id="botPublished" type="checkbox" checked /> Saytda ko'rsatish
+        </label>
+        <label style="display:flex;align-items:center;gap:0.45rem;font-weight:700;font-size:0.88rem">
+          <input id="botFeatured" type="checkbox" checked /> Hero & TOP ro'yxatga qo'shish
+        </label>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="botPriceUz">Narx / Tarif (O'zbekcha)</label>
+          <input id="botPriceUz" type="text" value="24/7 Xizmat" />
+        </div>
+        <div class="field">
+          <label for="botTechStack">Texnologiyalar (vergul bilan)</label>
+          <input id="botTechStack" type="text" value="Python 3.12, Aiogram 3.x, SQLite" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="botTaglineUz">Qisqa PRO tavsif (O'zbekcha) *</label>
+        <input id="botTaglineUz" type="text" required placeholder="Bot nima vazifa bajarishi haqida 1-2 gap..." />
+      </div>
+
+      <div class="field">
+        <label for="botDescUz">To'liq PRO ma'lumot (O'zbekcha)</label>
+        <textarea id="botDescUz" rows="3" placeholder="Arxitektura, afzalliklar va asosiy maqsadi..."></textarea>
+      </div>
+
+      <details style="border:1px solid var(--border-subtle);border-radius:12px;padding:0.75rem">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.88rem">🌐 Ruscha & Inglizcha tarjimalar (ixtiyoriy — bo'sh qolsa O'zbekchadan olinadi)</summary>
+        <div class="form-grid" style="margin-top:0.8rem">
+          <div class="form-row-2">
+            <div class="field"><label>Narx (RU)</label><input id="botPriceRu" type="text" /></div>
+            <div class="field"><label>Narx (EN)</label><input id="botPriceEn" type="text" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>Tagline (RU)</label><input id="botTaglineRu" type="text" /></div>
+            <div class="field"><label>Tagline (EN)</label><input id="botTaglineEn" type="text" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>Tavsif (RU)</label><textarea id="botDescRu" rows="2"></textarea></div>
+            <div class="field"><label>Tavsif (EN)</label><textarea id="botDescEn" rows="2"></textarea></div>
+          </div>
+        </div>
+      </details>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+          <strong style="font-size:0.9rem">✨ Asosiy Funksiyalar</strong>
+          <button id="addFeatureRowBtn" type="button" class="btn btn-sm btn-secondary">+ Funksiya</button>
+        </div>
+        <div id="featuresBuilder"></div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+          <strong style="font-size:0.9rem">📊 Mini Metrikalar (3 tagacha)</strong>
+          <button id="addMetricRowBtn" type="button" class="btn btn-sm btn-secondary">+ Metrika</button>
+        </div>
+        <div id="metricsBuilder"></div>
+      </div>
+
+      <details style="border:1px solid var(--border-subtle);border-radius:12px;padding:0.75rem">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.88rem">🛡️ Arxitektura & FAQ</summary>
+        <div class="form-grid" style="margin-top:0.8rem">
+          <div class="form-row-2">
+            <div class="field"><label>Uptime</label><input id="archUptime" type="text" value="99.9%" /></div>
+            <div class="field"><label>Latency</label><input id="archLatency" type="text" value="< 120ms" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>Deploy</label><input id="archDeploy" type="text" value="Docker / VPS" /></div>
+            <div class="field"><label>Integratsiyalar</label><input id="archIntegrations" type="text" value="Telegram Bot API" /></div>
+          </div>
+          <div class="field"><label>Xavfsizlik izohi</label><input id="archSecurityUz" type="text" placeholder="Idempotency, shifrlash, anti-spam..." /></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+              <strong style="font-size:0.85rem">FAQ Savol-Javoblar</strong>
+              <button id="addFaqRowBtn" type="button" class="btn btn-sm btn-secondary">+ FAQ</button>
+            </div>
+            <div id="faqBuilder"></div>
+          </div>
+        </div>
+      </details>
+
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:0.5rem">
+        <button type="submit" class="btn btn-primary">💾 Saqlash</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="adminToast" class="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.__INITIAL_BOTS__ = {{ bots|tojson }};
+</script>
+<script src="/static/js/admin.js"></script>
+{% endblock %}

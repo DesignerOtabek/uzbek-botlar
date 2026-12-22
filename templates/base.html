@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{ lang|default('uz') }}" data-lang="{{ lang|default('uz') }}" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ settings.brand_name|default('Uzbek Botlar') }}{% endblock %}</title>
+  <meta name="description" content="Uzbek Botlar — Telegram botlarim katalogi va rasmiy havolalar." />
+  <link rel="icon" type="image/jpeg" href="/static/uploads/uzbek_botlar_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="bg-grid-layer" aria-hidden="true"></div>
+
+  {% block navbar %}
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/?lang={{ lang|default('uz') }}">
+        <span class="brand-mark">
+          <img src="/static/uploads/uzbek_botlar_logo.jpg" alt="Uzbek Botlar" />
+        </span>
+        <span>
+          {{ settings.brand_name|default('Uzbek Botlar') }}
+          <span class="brand-sub">{{ settings.owner_telegram|default('@otabek_boy') }}</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="?lang=uz" class="{% if lang == 'uz' %}active{% endif %}">UZ</a>
+          <a href="?lang=ru" class="{% if lang == 'ru' %}active{% endif %}">RU</a>
+          <a href="?lang=en" class="{% if lang == 'en' %}active{% endif %}">EN</a>
+        </div>
+        <button id="themeToggle" type="button" class="icon-btn" title="Theme" aria-label="Toggle theme">
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-sm btn-pro-outline" href="/admin">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          {{ t.nav_admin }}
+        </a>
+        <a class="btn btn-sm btn-tg" href="{{ settings.owner_telegram_url|default('https://t.me/otabek_boy') }}" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          {{ settings.owner_telegram|default('@otabek_boy') }}
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  {% block footer %}
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:0.65rem">
+        <span class="brand-mark" style="width:28px;height:28px">
+          <img src="/static/uploads/uzbek_botlar_logo.jpg" alt="" />
+        </span>
+        <strong>{{ settings.brand_name|default('Uzbek Botlar') }}</strong>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+        <a href="{{ settings.owner_telegram_url|default('https://t.me/otabek_boy') }}" target="_blank" rel="noopener" class="mono" style="color:var(--accent-blue)">
+          {{ settings.owner_telegram|default('@otabek_boy') }}
+        </a>
+        <span>•</span>
+        <a href="/admin">{{ t.nav_admin }}</a>
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
